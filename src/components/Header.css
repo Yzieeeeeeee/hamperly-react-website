@@ -5,7 +5,7 @@
   left: 50%;
   transform: translate(-50%, -150%); /* Hidden state: above viewport and centered */
   width: 90%;
-  max-width: 1000px;
+  max-width: 1100px;
   z-index: 1000;
   
   opacity: 0;

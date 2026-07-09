@@ -15,20 +15,25 @@ gsap.registerPlugin(ScrollTrigger);
 
 function App() {
   useEffect(() => {
-    // Bulletproof ResizeObserver to refresh GSAP ScrollTrigger on any layout reflow
-    // This handles late-loading fonts, images, and content resizing, preventing overlapping sections.
-    const resizeObserver = new ResizeObserver(() => {
-      ScrollTrigger.refresh();
-    });
+    let resizeTimeout;
     
+    // Throttled/Debounced layout refreshes to prevent layout thrashing and scrolling lag
+    const refreshScrollTriggers = () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        ScrollTrigger.refresh();
+      }, 150);
+    };
+
+    const resizeObserver = new ResizeObserver(refreshScrollTriggers);
     resizeObserver.observe(document.body);
     
-    // Also keep the window resize listener as a fallback
-    window.addEventListener('resize', () => ScrollTrigger.refresh());
+    window.addEventListener('resize', refreshScrollTriggers);
     
     return () => {
+      clearTimeout(resizeTimeout);
       resizeObserver.disconnect();
-      window.removeEventListener('resize', () => ScrollTrigger.refresh());
+      window.removeEventListener('resize', refreshScrollTriggers);
     };
   }, []);
 

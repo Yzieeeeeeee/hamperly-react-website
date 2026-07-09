@@ -13,51 +13,57 @@ const DeliveryVideo3 = () => {
 
   useEffect(() => {
     const video = videoRef.current;
-    
-    const setupScrollTrigger = () => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: '+=400%', 
-          scrub: 0.5, 
-          pin: true,
-          invalidateOnRefresh: true, // Crucial: recalculates function-based tweens on refresh
-        },
-      });
+    if (!video) return;
 
-      tl.fromTo(video, 
-        { currentTime: 0 }, 
-        { 
-          currentTime: () => video.duration || 5, // Evaluated dynamically on layout refresh
-          duration: 1, 
-          ease: "none" 
-        },
-        0
-      );
+    let targetTime = 0;
+    let frameId;
 
-      tl.to(contentRef.current, {
-        opacity: 0,
-        y: -50,
-        duration: 0.3,
-        ease: "power1.out"
-      }, 0); 
+    // High performance video seek rendering loop (throttles seeks to avoid blocking main thread)
+    const updateVideoTime = () => {
+      if (video.duration && !video.seeking) {
+        const diff = targetTime - video.currentTime;
+        if (Math.abs(diff) > 0.04) {
+          video.currentTime = targetTime;
+        }
+      }
+      frameId = requestAnimationFrame(updateVideoTime);
     };
 
-    // Create trigger synchronously so it stays in exact DOM order with other sections
-    setupScrollTrigger();
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: 'top top',
+        end: '+=200%', // Optimized pin scroll height (less fatiguing)
+        scrub: 0.5,
+        pin: true,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          if (video.duration) {
+            targetTime = self.progress * video.duration;
+          }
+        }
+      },
+    });
+
+    tl.to(contentRef.current, {
+      opacity: 0,
+      y: -50,
+      duration: 0.3,
+      ease: "power1.out"
+    }, 0);
+
+    frameId = requestAnimationFrame(updateVideoTime);
     
-    // If metadata loads later, we can optionally refresh, but the trigger itself holds the layout space
     const handleMetadata = () => {
       ScrollTrigger.refresh();
     };
     video.addEventListener('loadedmetadata', handleMetadata);
 
     return () => {
-      ScrollTrigger.getAll().forEach(t => {
-        if(t.trigger === sectionRef.current) t.kill();
-      });
-      if (video) video.removeEventListener('loadedmetadata', setupScrollTrigger);
+      cancelAnimationFrame(frameId);
+      tl.scrollTrigger?.kill();
+      tl.kill();
+      if (video) video.removeEventListener('loadedmetadata', handleMetadata);
     };
   }, []);
 
