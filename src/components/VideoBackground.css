@@ -1,0 +1,30 @@
+/* ===== VIDEO BACKGROUND ===== */
+.video-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1; /* Place behind all content */
+  pointer-events: none; /* Never capture clicks */
+  overflow: hidden;
+  background-color: var(--color-charcoal);
+}
+
+.video-background__media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.05) saturate(1.1);
+}
+
+/* Subtle gradient to keep the video looking premium and ensuring text remains readable over it */
+.video-background__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 20, 20, 0.2) 0%,
+    rgba(20, 20, 20, 0.4) 100%
+  );
+}

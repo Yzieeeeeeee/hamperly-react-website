@@ -1,0 +1,91 @@
+/* ===== AURORA BACKGROUND (React Bits Inspired) ===== */
+.aurora-wrapper {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-warm-white); /* Base color */
+}
+
+.aurora-background {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  /* Add a blur filter over all the blobs to create a smooth aurora mix */
+  filter: blur(60px);
+  opacity: 0.7;
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+  animation: aurora-float 20s infinite alternate ease-in-out;
+}
+
+/* 1: Luxury Gold blob */
+.aurora-blob-1 {
+  background: var(--color-luxury-gold);
+  width: 45vw;
+  height: 45vw;
+  top: -10%;
+  left: -10%;
+  animation-duration: 25s;
+}
+
+/* 2: Soft Rose blob */
+.aurora-blob-2 {
+  background: var(--color-soft-rose);
+  width: 55vw;
+  height: 55vw;
+  bottom: -10%;
+  right: -20%;
+  animation-duration: 30s;
+  animation-delay: -5s;
+}
+
+/* 3: Lavender blob */
+.aurora-blob-3 {
+  background: var(--color-lavender);
+  width: 40vw;
+  height: 40vw;
+  top: 30%;
+  left: 40%;
+  animation-duration: 22s;
+  animation-delay: -10s;
+}
+
+/* 4: Lighter gold/warm white glow */
+.aurora-blob-4 {
+  background: #E8D08B; /* lighter gold */
+  width: 35vw;
+  height: 35vw;
+  top: 60%;
+  left: -10%;
+  animation-duration: 28s;
+  animation-delay: -15s;
+}
+
+@keyframes aurora-float {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(15vw, 10vh) scale(1.1);
+  }
+  66% {
+    transform: translate(-10vw, -15vh) scale(0.9);
+  }
+  100% {
+    transform: translate(5vw, -5vh) scale(1.2);
+  }
+}
+
+.aurora-content {
+  position: relative;
+  z-index: 1; /* Content sits above the fixed background */
+}

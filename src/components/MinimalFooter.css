@@ -1,0 +1,132 @@
+.minimal-footer {
+  background: var(--color-charcoal, #222222);
+  color: rgba(248, 245, 239, 0.8);
+  padding: 100px 5% 40px;
+  position: relative;
+  z-index: 10;
+}
+
+.minimal-footer__inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 60px;
+  margin-bottom: 80px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.minimal-footer__brand {
+  max-width: 320px;
+}
+
+.minimal-footer__logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #F8F5EF;
+  margin-bottom: 24px;
+}
+
+.minimal-footer__logo svg {
+  color: var(--color-luxury-gold, #C9A227);
+}
+
+.minimal-footer__desc {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.minimal-footer__socials {
+  display: flex;
+  gap: 16px;
+}
+
+.minimal-footer__socials a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #F8F5EF;
+  transition: all 0.3s ease;
+}
+
+.minimal-footer__socials a:hover {
+  background: var(--color-luxury-gold, #C9A227);
+  transform: translateY(-3px);
+}
+
+.minimal-footer__links {
+  display: flex;
+  gap: 80px;
+}
+
+.footer-links__column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-links__column h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  color: #F8F5EF;
+  margin-bottom: 8px;
+}
+
+.footer-links__column a {
+  font-family: 'Inter', sans-serif;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links__column a:hover {
+  color: var(--color-luxury-gold, #C9A227);
+}
+
+.minimal-footer__bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+}
+
+.minimal-footer__legal {
+  display: flex;
+  gap: 24px;
+}
+
+.minimal-footer__legal a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.minimal-footer__legal a:hover {
+  color: #F8F5EF;
+}
+
+@media (max-width: 768px) {
+  .minimal-footer__inner {
+    flex-direction: column;
+  }
+  
+  .minimal-footer__bottom {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+}
